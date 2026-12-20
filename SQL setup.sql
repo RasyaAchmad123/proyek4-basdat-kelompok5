@@ -1,23 +1,9 @@
--- =====================================================================
--- TokoKita (Warung Madura Online) - Skema Final (8 tabel, setelah revisi Fase 4)
--- Kelompok 5 / Paralel 7 - Basis Data
---
--- REVISI FASE 4: tabel Detail_Pesanan dihapus dan digabung ke tabel Pesanan
---                (1 pesanan = 1 produk; kolom ID_Produk, Jumlah, Harga_Satuan ada di Pesanan).
---
--- CARA PAKAI
--- 1. Di pgAdmin, buat database BARU bernama  WarungKita  (atau kosongkan database lama).
--- 2. Klik kanan WarungKita > Query Tool > buka file ini > Execute (F5).
--- 8 tabel: Pelanggan, Kategori, Pemasok, Produk, Pesanan, Pembayaran, Kasbon, Pengiriman.
--- Pengguna tunggal: Owner Warung (tanpa login).
--- =====================================================================
-
 DROP TABLE IF EXISTS Pengiriman, Kasbon, Pembayaran, Detail_Pesanan, Pesanan,
                      Produk, Pemasok, Kategori, Pelanggan CASCADE;
 
--- ---------------------------------------------------------------------
+
 -- 1. DDL
--- ---------------------------------------------------------------------
+
 CREATE TABLE Pelanggan (
     ID_Pelanggan  VARCHAR(10)  NOT NULL,
     Nama          VARCHAR(100) NOT NULL,
@@ -139,9 +125,9 @@ CREATE INDEX idx_produk_nama    ON Produk (Nama_Produk);
 CREATE INDEX idx_pesanan_tgl    ON Pesanan (Tgl_Pesan);
 CREATE INDEX idx_kasbon_status  ON Kasbon (Status_Kasbon);
 
--- ---------------------------------------------------------------------
--- 2. DATA CONTOH (warung madura di Bogor)
--- ---------------------------------------------------------------------
+
+-- 2. DATA CONTOH 
+
 INSERT INTO Kategori (ID_Kategori, Nama_Kategori) VALUES
 ('KTG001','Sembako'), ('KTG002','Mi & Makanan Instan'), ('KTG003','Minuman'),
 ('KTG004','Kebutuhan Rumah Tangga'), ('KTG005','Jajanan & Camilan');
@@ -216,9 +202,7 @@ SELECT setval(pg_get_serial_sequence('pembayaran','id_pembayaran'), (SELECT MAX(
 SELECT setval(pg_get_serial_sequence('kasbon','id_kasbon'),         (SELECT MAX(ID_Kasbon)     FROM Kasbon));
 SELECT setval(pg_get_serial_sequence('pengiriman','id_pengiriman'), (SELECT MAX(ID_Pengiriman) FROM Pengiriman));
 
--- ---------------------------------------------------------------------
--- 3. QUERY CONTOH (hapus tanda -- untuk mencoba satu per satu)
--- ---------------------------------------------------------------------
+-- 3. QUERY CONTOH 
 -- a) Data Maintenance/Searching: daftar pesanan + total + cari nama pelanggan
 -- SELECT o.ID_Pesanan, o.Tgl_Pesan, c.Nama, p.Nama_Produk, o.Jumlah, o.Jumlah*o.Harga_Satuan AS total, o.Status_Pesanan
 -- FROM Pesanan o JOIN Pelanggan c USING (ID_Pelanggan) JOIN Produk p USING (ID_Produk)
